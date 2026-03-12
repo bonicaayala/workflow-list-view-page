@@ -1,0 +1,12 @@
+[     341ms] [WARNING] Error with Permissions-Policy header: Unrecognized feature: 'ambient-light-sensor'. @ :0
+[     341ms] [WARNING] Error with Permissions-Policy header: Unrecognized feature: 'battery'. @ :0
+[   11426ms] [WARNING] Error with Permissions-Policy header: Unrecognized feature: 'ambient-light-sensor'. @ :0
+[   11426ms] [WARNING] Error with Permissions-Policy header: Unrecognized feature: 'battery'. @ :0
+[   12456ms] [WARNING] Error with Permissions-Policy header: Unrecognized feature: 'ambient-light-sensor'. @ :0
+[   12456ms] [WARNING] Error with Permissions-Policy header: Unrecognized feature: 'battery'. @ :0
+[   12743ms] [WARNING] <meta name="apple-mobile-web-app-capable" content="yes"> is deprecated. Please include <meta name="mobile-web-app-capable" content="yes"> @ https://ms.portal.azure.com/#@microsoft.onmicrosoft.com/resource/subscriptions/80d4fe69-c95b-4dd2-a938-9250f1c8ab03/resourceGroups/rg-bonica-ayala-logic-apps/providers/Microsoft.Web/sites/bonica-mcp-test-app/workflowsList:0
+[   15602ms] [ERROR] Refused to get unsafe header "request-id" @ https://hosting-ms.portal.azure.net/ema/Content/Dynamic/DOJ8l2l1mF1e.js:2
+[   16114ms] [ERROR] Refused to get unsafe header "request-id" @ https://hosting-ms.portal.azure.net/ema/Content/Dynamic/DOJ8l2l1mF1e.js:2
+[   16637ms] [WARNING] Error with Permissions-Policy header: Unrecognized feature: 'ambient-light-sensor'. @ :0
+[   16637ms] [WARNING] Error with Permissions-Policy header: Unrecognized feature: 'battery'. @ :0
+[   16942ms] [ERROR] Refused to get unsafe header "request-id" @ https://hosting-ms.portal.azure.net/ema/Content/Dynamic/ik4fAgHGXQwM.js:2

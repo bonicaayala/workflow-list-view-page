@@ -1,5 +1,15 @@
 {
-  "name": "My Experiment",
-  "description": "A playground for rapid prototyping",
-  "tags": []
+  "name": "Logic App Workflows List",
+  "description": "Azure Logic App workflows list view page with workflow status, run history, and management actions",
+  "tags": [
+    "browse-list",
+    "resource-overview",
+    "command-bar",
+    "filter-bar",
+    "data-grid",
+    "page-header",
+    "manage-workflows",
+    "logic-apps",
+    "workflow-list"
+  ]
 }
