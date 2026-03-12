@@ -30,8 +30,6 @@ import {
   AzureGlobalHeader,
   AzureBreadcrumb,
   AzureServiceIcon,
-  PageHeader,
-  SideNavigation,
   CommandBar,
 } from '@azure-fluent-storybook/components';
 
@@ -225,43 +223,7 @@ const useStyles = makeStyles({
     margin: '12px 16px 0 16px',
   },
   commandBarArea: {
-    padding: '8px 16px 0 16px',
-  },
-  commandBarRow: {
-    display: 'flex',
-    alignItems: 'center',
-    gap: '4px',
-  },
-  cmdBtn: {
-    display: 'flex',
-    alignItems: 'center',
-    gap: '4px',
-    padding: '4px 8px',
-    border: 'none',
-    background: 'transparent',
-    cursor: 'pointer',
-    fontSize: '13px',
-    lineHeight: '20px',
-    color: tokens.colorBrandForeground1,
-    borderRadius: tokens.borderRadiusMedium,
-    ':hover': {
-      backgroundColor: tokens.colorNeutralBackground1Hover,
-    },
-  },
-  cmdBtnDisabled: {
-    color: tokens.colorNeutralForegroundDisabled,
-    cursor: 'default',
-    ':hover': {
-      backgroundColor: 'transparent',
-    },
-  },
-  cmdSeparator: {
-    width: '1px',
-    height: '20px',
-    backgroundColor: tokens.colorNeutralStroke2,
-    marginLeft: '4px',
-    marginRight: '4px',
-    flexShrink: 0,
+    padding: '4px 16px 0 16px',
   },
   filterArea: {
     padding: '8px 16px',
@@ -392,7 +354,7 @@ const WorkflowsListPage: React.FC = () => {
 
       {/* Breadcrumb */}
       <div className={styles.breadcrumbBar}>
-        <AzureBreadcrumb items={[{ label: 'Home' }]} />
+        <AzureBreadcrumb items={[]} />
       </div>
 
       {/* Page Header */}
@@ -541,38 +503,23 @@ const WorkflowsListPage: React.FC = () => {
 
           {/* Command Bar */}
           <div className={styles.commandBarArea}>
-            <div className={styles.commandBarRow}>
-              <button className={styles.cmdBtn}>
-                <Add20Regular style={{ fontSize: 16 }} />
-                Create
-              </button>
-              <button className={styles.cmdBtn}>
-                <ArrowSync20Regular style={{ fontSize: 16 }} />
-                Refresh
-              </button>
-              <div className={styles.cmdSeparator} />
-              <button
-                className={mergeClasses(styles.cmdBtn, !hasSelection && styles.cmdBtnDisabled)}
-                disabled={!hasSelection}
-              >
-                <CheckmarkCircle20Regular style={{ fontSize: 16 }} />
-                Enable
-              </button>
-              <button
-                className={mergeClasses(styles.cmdBtn, !hasSelection && styles.cmdBtnDisabled)}
-                disabled={!hasSelection}
-              >
-                <DismissCircle20Regular style={{ fontSize: 16 }} />
-                Disable
-              </button>
-              <button
-                className={mergeClasses(styles.cmdBtn, !hasSelection && styles.cmdBtnDisabled)}
-                disabled={!hasSelection}
-              >
-                <Delete20Regular style={{ fontSize: 16 }} />
-                Delete
-              </button>
-            </div>
+            <CommandBar
+              items={[
+                {
+                  items: [
+                    { key: 'create', label: 'Create', icon: <Add20Regular /> },
+                    { key: 'refresh', label: 'Refresh', icon: <ArrowSync20Regular /> },
+                  ],
+                },
+                {
+                  items: [
+                    { key: 'enable', label: 'Enable', icon: <CheckmarkCircle20Regular />, disabled: !hasSelection },
+                    { key: 'disable', label: 'Disable', icon: <DismissCircle20Regular />, disabled: !hasSelection },
+                    { key: 'delete', label: 'Delete', icon: <Delete20Regular />, disabled: !hasSelection },
+                  ],
+                },
+              ]}
+            />
           </div>
 
           {/* Divider */}
