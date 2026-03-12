@@ -21,8 +21,6 @@ import {
   Delete20Regular,
   Search20Regular,
   Dismiss20Regular,
-  ChevronRight20Regular,
-  ChevronDown20Regular,
   Star20Regular,
   MoreHorizontal20Regular,
 } from '@fluentui/react-icons';
@@ -31,6 +29,7 @@ import {
   AzureBreadcrumb,
   AzureServiceIcon,
   CommandBar,
+  SideNavigation,
 } from '@azure-fluent-storybook/components';
 
 // ─── Types ──────────────────────────────────────────────────────
@@ -51,34 +50,36 @@ const WORKFLOWS: Workflow[] = [
 ];
 
 // ─── Side Nav Items ─────────────────────────────────────────────
-const QUICK_ACCESS_ITEMS = [
-  { key: 'overview', label: 'Overview', icon: 'info' },
-  { key: 'activity-log', label: 'Activity log', icon: 'clock' },
-  { key: 'access-control', label: 'Access control (IAM)', icon: 'people' },
-  { key: 'tags', label: 'Tags', icon: 'tag' },
-  { key: 'diagnose', label: 'Diagnose and solve problems', icon: 'wrench' },
-  { key: 'defender', label: 'Microsoft Defender for Cloud', icon: 'shield' },
-  { key: 'events', label: 'Events (preview)', icon: 'clock' },
-  { key: 'resource-visualizer', label: 'Resource visualizer', icon: 'eye' },
-];
+import type { NavItem } from '@azure-fluent-storybook/components';
 
-const WORKFLOW_GROUP_ITEMS = [
-  { key: 'workflows', label: 'Workflows', icon: 'grid' },
-  { key: 'connections', label: 'Connections', icon: 'grid' },
-  { key: 'parameters', label: 'Parameters', icon: 'settings' },
-];
-
-const COLLAPSED_GROUPS = [
-  'Agents',
-  'Artifacts',
-  'Deployment',
-  'Settings',
-  'App Service plan',
-  'Development Tools',
-  'API',
-  'Monitoring',
-  'Automation',
-  'Support + troubleshooting',
+const NAV_ITEMS: NavItem[] = [
+  { key: 'overview', label: 'Overview', icon: <AzureServiceIcon name="info" size={16} /> },
+  { key: 'activity-log', label: 'Activity log', icon: <AzureServiceIcon name="clock" size={16} /> },
+  { key: 'access-control', label: 'Access control (IAM)', icon: <AzureServiceIcon name="people" size={16} /> },
+  { key: 'tags', label: 'Tags', icon: <AzureServiceIcon name="tag" size={16} /> },
+  { key: 'diagnose', label: 'Diagnose and solve problems', icon: <AzureServiceIcon name="wrench" size={16} /> },
+  { key: 'defender', label: 'Microsoft Defender for Cloud', icon: <AzureServiceIcon name="shield" size={16} /> },
+  { key: 'events', label: 'Events (preview)', icon: <AzureServiceIcon name="clock" size={16} /> },
+  { key: 'resource-visualizer', label: 'Resource visualizer', icon: <AzureServiceIcon name="eye" size={16} /> },
+  {
+    key: 'workflows-group',
+    label: 'Workflows',
+    children: [
+      { key: 'workflows', label: 'Workflows', icon: <AzureServiceIcon name="grid" size={16} />, selected: true },
+      { key: 'connections', label: 'Connections', icon: <AzureServiceIcon name="grid" size={16} /> },
+      { key: 'parameters', label: 'Parameters', icon: <AzureServiceIcon name="settings" size={16} /> },
+    ],
+  },
+  { key: 'agents', label: 'Agents', children: [] },
+  { key: 'artifacts', label: 'Artifacts', children: [] },
+  { key: 'deployment', label: 'Deployment', children: [] },
+  { key: 'settings', label: 'Settings', children: [] },
+  { key: 'app-service-plan', label: 'App Service plan', children: [] },
+  { key: 'development-tools', label: 'Development Tools', children: [] },
+  { key: 'api', label: 'API', children: [] },
+  { key: 'monitoring', label: 'Monitoring', children: [] },
+  { key: 'automation', label: 'Automation', children: [] },
+  { key: 'support', label: 'Support + troubleshooting', children: [] },
 ];
 
 // ─── Styles ─────────────────────────────────────────────────────
@@ -131,87 +132,6 @@ const useStyles = makeStyles({
     display: 'flex',
     flex: 1,
     overflow: 'hidden',
-  },
-  sideNav: {
-    width: '220px',
-    borderRight: `1px solid ${tokens.colorNeutralStroke2}`,
-    overflowY: 'auto',
-    overflowX: 'hidden',
-    flexShrink: 0,
-    display: 'flex',
-    flexDirection: 'column',
-  },
-  sideNavSearch: {
-    padding: '8px 12px',
-  },
-  sideNavSearchInput: {
-    width: '100%',
-  },
-  navSection: {
-    display: 'flex',
-    flexDirection: 'column',
-  },
-  navItem: {
-    display: 'flex',
-    alignItems: 'center',
-    gap: '8px',
-    padding: '6px 12px 6px 16px',
-    cursor: 'pointer',
-    fontSize: '13px',
-    lineHeight: '20px',
-    color: tokens.colorNeutralForeground1,
-    backgroundColor: 'transparent',
-    border: 'none',
-    width: '100%',
-    textAlign: 'left',
-    ':hover': {
-      backgroundColor: tokens.colorNeutralBackground1Hover,
-    },
-  },
-  navItemSelected: {
-    backgroundColor: tokens.colorNeutralBackground1Selected,
-    fontWeight: tokens.fontWeightSemibold,
-    borderLeft: `2px solid ${tokens.colorBrandForeground1}`,
-    paddingLeft: '14px',
-  },
-  navGroupHeader: {
-    display: 'flex',
-    alignItems: 'center',
-    gap: '4px',
-    padding: '6px 12px 6px 8px',
-    cursor: 'pointer',
-    fontSize: '13px',
-    lineHeight: '20px',
-    color: tokens.colorNeutralForeground1,
-    backgroundColor: 'transparent',
-    border: 'none',
-    width: '100%',
-    textAlign: 'left',
-    ':hover': {
-      backgroundColor: tokens.colorNeutralBackground1Hover,
-    },
-  },
-  navGroupIcon: {
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    width: '20px',
-    height: '20px',
-    flexShrink: 0,
-  },
-  navItemIcon: {
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    width: '16px',
-    height: '16px',
-    flexShrink: 0,
-  },
-  navBottomText: {
-    padding: '12px 16px',
-    fontSize: '11px',
-    color: tokens.colorNeutralForeground3,
-    marginTop: 'auto',
   },
   content: {
     flex: 1,
@@ -303,10 +223,6 @@ const WorkflowsListPage: React.FC = () => {
   const [filterText, setFilterText] = useState('');
   const [selectedRows, setSelectedRows] = useState<Set<string>>(new Set());
   const [selectAll, setSelectAll] = useState(false);
-  const [expandedGroups, setExpandedGroups] = useState<Set<string>>(
-    new Set(['Workflows']),
-  );
-
   const filteredWorkflows = useMemo(
     () =>
       WORKFLOWS.filter((w) =>
@@ -338,15 +254,6 @@ const WorkflowsListPage: React.FC = () => {
       setSelectAll(true);
     }
   }, [selectAll, filteredWorkflows]);
-
-  const toggleGroup = useCallback((group: string) => {
-    setExpandedGroups((prev) => {
-      const next = new Set(prev);
-      if (next.has(group)) next.delete(group);
-      else next.add(group);
-      return next;
-    });
-  }, []);
 
   return (
     <div className={styles.page}>
@@ -403,89 +310,13 @@ const WorkflowsListPage: React.FC = () => {
       {/* Body: Side Nav + Content */}
       <div className={styles.body}>
         {/* ── Side Navigation ── */}
-        <div className={styles.sideNav}>
-          {/* Search */}
-          <div className={styles.sideNavSearch}>
-            <Input
-              className={styles.sideNavSearchInput}
-              size="small"
-              contentBefore={<Search20Regular style={{ fontSize: 14 }} />}
-              placeholder="Search"
-            />
-          </div>
-
-          {/* Quick access items (no group header) */}
-          <div className={styles.navSection}>
-            {QUICK_ACCESS_ITEMS.map((item) => (
-              <button
-                key={item.key}
-                className={styles.navItem}
-              >
-                <span className={styles.navItemIcon}>
-                  <AzureServiceIcon name={item.icon} size={16} />
-                </span>
-                {item.label}
-              </button>
-            ))}
-          </div>
-
-          {/* Workflows group (expanded) */}
-          <div className={styles.navSection}>
-            <button
-              className={styles.navGroupHeader}
-              onClick={() => toggleGroup('Workflows')}
-            >
-              <span className={styles.navGroupIcon}>
-                {expandedGroups.has('Workflows') ? (
-                  <ChevronDown20Regular style={{ fontSize: 16 }} />
-                ) : (
-                  <ChevronRight20Regular style={{ fontSize: 16 }} />
-                )}
-              </span>
-              Workflows
-            </button>
-            {expandedGroups.has('Workflows') &&
-              WORKFLOW_GROUP_ITEMS.map((item) => (
-                <button
-                  key={item.key}
-                  className={mergeClasses(
-                    styles.navItem,
-                    item.key === 'workflows' && styles.navItemSelected,
-                  )}
-                  style={{ paddingLeft: item.key === 'workflows' ? '14px' : '32px' }}
-                >
-                  <span className={styles.navItemIcon}>
-                    <AzureServiceIcon name={item.icon} size={16} />
-                  </span>
-                  {item.label}
-                </button>
-              ))}
-          </div>
-
-          {/* Collapsed groups */}
-          {COLLAPSED_GROUPS.map((group) => (
-            <div key={group} className={styles.navSection}>
-              <button
-                className={styles.navGroupHeader}
-                onClick={() => toggleGroup(group)}
-              >
-                <span className={styles.navGroupIcon}>
-                  {expandedGroups.has(group) ? (
-                    <ChevronDown20Regular style={{ fontSize: 16 }} />
-                  ) : (
-                    <ChevronRight20Regular style={{ fontSize: 16 }} />
-                  )}
-                </span>
-                {group}
-              </button>
-            </div>
-          ))}
-
-          {/* Bottom hint */}
-          <div className={styles.navBottomText}>
-            Add or remove favorites by pressing Cmd+Shift+F
-          </div>
-        </div>
+        <SideNavigation
+          items={NAV_ITEMS}
+          width={220}
+          searchEnabled
+          searchPlaceholder="Search"
+          footerText="Add or remove favorites by pressing Cmd+Shift+F"
+        />
 
         {/* ── Main Content ── */}
         <div className={styles.content}>

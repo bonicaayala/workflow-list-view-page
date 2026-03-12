@@ -1,0 +1,147 @@
+{
+  "meta": {
+    "title": "Logic App Workflows List",
+    "description": "Azure Logic App (Standard) workflows list view with side navigation, command bar, filter, and data grid",
+    "route": "/resource/logic-app/workflows"
+  },
+  "container": "azure",
+  "sideNav": {
+    "defaultSelected": "workflows",
+    "collapsible": true,
+    "closable": false,
+    "width": 220,
+    "entries": [
+      {
+        "kind": "group",
+        "label": "",
+        "items": [
+          { "kind": "item", "key": "overview", "label": "Overview", "icon": "info" },
+          { "kind": "item", "key": "activity-log", "label": "Activity log", "icon": "clock" },
+          { "kind": "item", "key": "access-control", "label": "Access control (IAM)", "icon": "people" },
+          { "kind": "item", "key": "tags", "label": "Tags", "icon": "tag" },
+          { "kind": "item", "key": "diagnose", "label": "Diagnose and solve problems", "icon": "wrench" },
+          { "kind": "item", "key": "defender", "label": "Microsoft Defender for Cloud", "icon": "shield" },
+          { "kind": "item", "key": "events", "label": "Events (preview)", "icon": "clock" },
+          { "kind": "item", "key": "resource-visualizer", "label": "Resource visualizer", "icon": "eye" }
+        ]
+      },
+      {
+        "kind": "group",
+        "label": "Workflows",
+        "items": [
+          { "kind": "item", "key": "workflows", "label": "Workflows", "icon": "grid" },
+          { "kind": "item", "key": "connections", "label": "Connections", "icon": "grid" },
+          { "kind": "item", "key": "parameters", "label": "Parameters", "icon": "settings" }
+        ]
+      },
+      {
+        "kind": "group",
+        "label": "Agents",
+        "items": []
+      },
+      {
+        "kind": "group",
+        "label": "Artifacts",
+        "items": []
+      },
+      {
+        "kind": "group",
+        "label": "Deployment",
+        "items": []
+      },
+      {
+        "kind": "group",
+        "label": "Settings",
+        "items": []
+      },
+      {
+        "kind": "group",
+        "label": "App Service plan",
+        "items": []
+      },
+      {
+        "kind": "group",
+        "label": "Development Tools",
+        "items": []
+      },
+      {
+        "kind": "group",
+        "label": "API",
+        "items": []
+      },
+      {
+        "kind": "group",
+        "label": "Monitoring",
+        "items": []
+      },
+      {
+        "kind": "group",
+        "label": "Automation",
+        "items": []
+      },
+      {
+        "kind": "group",
+        "label": "Support + troubleshooting",
+        "items": []
+      }
+    ]
+  },
+  "title": {
+    "resourceName": "bonica-mcp-test-app",
+    "pageName": "Workflows",
+    "icon": "logic-app",
+    "breadcrumbs": ["Home"],
+    "closable": true,
+    "moreActions": true
+  },
+  "essentials": null,
+  "commandBar": {
+    "items": [
+      {
+        "story": {
+          "storyId": "components-button--subtle",
+          "instanceId": "create-btn",
+          "argOverrides": { "label": "Create", "icon": "Add" }
+        },
+        "isSeparator": false
+      },
+      {
+        "story": {
+          "storyId": "components-button--subtle",
+          "instanceId": "refresh-btn",
+          "argOverrides": { "label": "Refresh", "icon": "ArrowSync" }
+        },
+        "isSeparator": false
+      },
+      { "isSeparator": true },
+      {
+        "story": {
+          "storyId": "components-button--subtle",
+          "instanceId": "enable-btn",
+          "argOverrides": { "label": "Enable", "icon": "CheckmarkCircle" }
+        },
+        "isSeparator": false
+      },
+      {
+        "story": {
+          "storyId": "components-button--subtle",
+          "instanceId": "disable-btn",
+          "argOverrides": { "label": "Disable", "icon": "Dismiss" }
+        },
+        "isSeparator": false
+      },
+      {
+        "story": {
+          "storyId": "components-button--subtle",
+          "instanceId": "delete-btn",
+          "argOverrides": { "label": "Delete", "icon": "Delete" }
+        },
+        "isSeparator": false
+      }
+    ]
+  },
+  "template": {
+    "kind": "custom",
+    "description": "Info message bar + command bar + filter search + data grid with workflow name links, workflow type, and status columns"
+  }
+}
