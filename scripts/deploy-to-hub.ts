@@ -125,7 +125,8 @@ async function uploadBlob(
   const qIndex = sasUrl.indexOf("?");
   const baseUrl = sasUrl.substring(0, qIndex).replace(/\/+$/, "");
   const queryString = sasUrl.substring(qIndex + 1);
-  const blobUrl = `${baseUrl}/${blobPath}?${queryString}`;
+  // Normalize any double slashes in the URL (except after the protocol ":")
+  const blobUrl = `${baseUrl}/${blobPath}?${queryString}`.replace(/([^:])\/\/+/g, "$1/");
 
   const res = await fetch(blobUrl, {
     method: "PUT",

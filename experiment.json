@@ -1,5 +1,5 @@
 {
-  "name": "Logic App Workflows List",
+  "name": "Logic Apps Workflows List View",
   "description": "Azure Logic App Workflows list view with three variations: DataGrid list view, card view with list/card toggle, and master-detail view with a side panel showing workflow properties and run history.",
   "tags": [
     "browse-list",
@@ -25,5 +25,7 @@
     "enable-disable-workflow",
     "delete-workflow",
     "filter-workflows"
-  ]
+  ],
+  "previewUrl": "https://victorious-ocean-0ea8ca710.1.azurestaticapps.net/api/projects/186DDC67-98CA-449F-8663-203EAF13CE5F/preview/",
+  "thumbnailUrl": "https://victorious-ocean-0ea8ca710.1.azurestaticapps.net/api/projects/186DDC67-98CA-449F-8663-203EAF13CE5F/preview/thumbnail.png"
 }

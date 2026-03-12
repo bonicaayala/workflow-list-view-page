@@ -1,1 +1,1 @@
-{"root":["./src/main.tsx","./src/vite-env.d.ts","./src/main/index.tsx","./src/shell/app.tsx"],"version":"5.7.3"}
+{"root":["./src/main.tsx","./src/vite-env.d.ts","./src/main/index.tsx","./src/shell/app.tsx","./src/variations/card-view-toggle/index.tsx","./src/variations/detail-panel/index.tsx","./src/variations/list-view/index.tsx"],"version":"5.7.3"}
